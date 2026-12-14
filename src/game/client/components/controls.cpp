@@ -237,6 +237,7 @@ void CControls::OnMessage(int Msg, void *pRawMsg)
 		m_aAmmoCount[std::max(0, pMsg->m_Weapon % NUM_WEAPONS)] = 10;
 	}
 }
+void ApplyBlockBotInput(CGameClient *pClient, CNetObj_PlayerInput &Input, int Tick);
 
 int CControls::SnapInput(int *pData)
 {
@@ -369,7 +370,7 @@ int CControls::SnapInput(int *pData)
 			m_aInputData[g_Config.m_ClDummy].m_TargetX = (int)(std::sin(t * 3) * 100.0f);
 			m_aInputData[g_Config.m_ClDummy].m_TargetY = (int)(std::cos(t * 3) * 100.0f);
 		}
-
+ApplyBlockBotInput(GameClient(), m_aInputData[g_Config.m_ClDummy], Client()->GameTick(g_Config.m_ClDummy));
 		// check if we need to send input
 		Send = Send || m_aInputData[g_Config.m_ClDummy].m_Direction != m_aLastData[g_Config.m_ClDummy].m_Direction;
 		Send = Send || m_aInputData[g_Config.m_ClDummy].m_Jump != m_aLastData[g_Config.m_ClDummy].m_Jump;
