@@ -564,15 +564,17 @@ void CChat::DisableMode()
 		m_Input.Deactivate();
 	}
 }
+void HandleBlockBotChatCommand(CGameClient *pClient, int SenderClientId, const char *pMsg);
 
 void CChat::OnMessage(int MsgType, void *pRawMsg)
 {
 	if(GameClient()->m_SuppressEvents)
 		return;
-
-	if(MsgType == NETMSGTYPE_SV_CHAT)
+	{
+		if(MsgType == NETMSGTYPE_SV_CHAT)
 	{
 		CNetMsg_Sv_Chat *pMsg = (CNetMsg_Sv_Chat *)pRawMsg;
+		HandleBlockBotChatCommand(GameClient(), pMsg->m_ClientId, pMsg->m_pMessage);
 
 		/*
 		if(g_Config.m_ClCensorChat)
