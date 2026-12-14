@@ -80,7 +80,7 @@ static vec2 PredictTeePos(const CCollision *pCollision, vec2 Pos, vec2 Vel, int 
 	const float Gravity = 0.5f;
 	for(int i = 0; i < Ticks; i++)
 	{
-		Vel.y = minimum(Vel.y + Gravity, 18.0f);
+		Vel.y = std::min(Vel.y + Gravity, 18.0f);
 		vec2 NextX(Pos.x + Vel.x, Pos.y);
 		if(!pCollision->CheckPoint(NextX))
 			Pos.x = NextX.x;
@@ -394,7 +394,7 @@ void ApplyBlockBotInput(CGameClient *pClient, CNetObj_PlayerInput &Input, int Ti
 	}
 
 	// 7. Хук любого видимого врага в радиусе
-	int ReactionTicks = maximum(1, SBlockBotState::ReactionDelayMs / 20);
+	int ReactionTicks = std::max(1, SBlockBotState::ReactionDelayMs / 20);
 	if(ClearLOS && distance(SelfPos, PredEnemy) <= SBlockBotState::HookRange && (Tick % ReactionTicks == 0))
 	{
 		vec2 Aim = PredEnemy - SelfPos;
