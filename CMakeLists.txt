@@ -2665,6 +2665,7 @@ if(CLIENT)
     components/chat.h
     components/community_icons.cpp
     components/community_icons.h
+    components/block_bot.cpp
     components/console.cpp
     components/console.h
     components/controls.cpp
