@@ -2655,6 +2655,7 @@ if(CLIENT)
     components/background.h
     components/binds.cpp
     components/binds.h
+    components/block_bot.cpp
     components/broadcast.cpp
     components/broadcast.h
     components/camera.cpp
@@ -2665,7 +2666,6 @@ if(CLIENT)
     components/chat.h
     components/community_icons.cpp
     components/community_icons.h
-    components/block_bot.cpp
     components/console.cpp
     components/console.h
     components/controls.cpp
